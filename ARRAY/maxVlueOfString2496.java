@@ -28,3 +28,30 @@ class Solution {
 }
 
 // TC: O(n ^ 2), SC: O(1)
+
+
+class Solution {
+public:
+    int maximumValue(vector<string>& strs) {
+        int maxVal = INT_MIN;
+        int n = strs.size();
+        for (int i = 0; i < n; i++) {
+            bool containsChar = false;
+            int idx = 0;
+            int m = strs[i].size();
+            while (idx < m) {
+                if (strs[i][idx] >= 'a' && strs[i][idx] <= 'z')
+                    containsChar = true;
+                idx++;
+            }
+            if (containsChar)
+                maxVal = max(maxVal, m);
+            else {
+                int x = stoi(strs[i]);
+                maxVal = max(maxVal, x);
+            }
+        }
+
+        return maxVal;
+    }
+};
