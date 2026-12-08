@@ -45,3 +45,34 @@ class Solution {
         return max == Long.MIN_VALUE ? 0 : max;
     }
 }
+//c++ solution
+
+class Solution {
+public:
+    long long maximumSubarraySum(vector<int>& nums, int k) {
+
+        long long maxv=LLONG_MIN;
+        unordered_map<long long,int>hmap;
+        vector<long long>presum;
+        long long sum=0;
+        presum.push_back(0);
+
+        for(int i=0;i<nums.size();i++){
+            sum+=nums[i];
+            presum.push_back(sum);
+            if(hmap.find(nums[i]-k)!=hmap.end())
+                maxv=max(maxv,presum[i+1]-presum[hmap[nums[i]-k]]);
+            
+            if(hmap.find(nums[i]+k)!=hmap.end())
+                maxv=max(maxv,presum[i+1]-presum[hmap[nums[i]+k]]);
+            
+            if(hmap.find(nums[i])!=hmap.end()){
+                if(presum[i+1]<presum[hmap[nums[i]]+1])
+                    hmap[nums[i]]=i;
+            }
+            else hmap[nums[i]]=i;
+        }
+        if(maxv==LLONG_MIN)return 0;
+        return maxv;
+    }
+};
