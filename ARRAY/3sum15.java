@@ -54,3 +54,31 @@ class Solution {
       return ans;
     }
 }
+//c++ solution
+
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        int n = nums.size();
+        vector<vector<int>> ans;
+
+        for (int i = 0; i < n - 2; i++) {
+            if (nums[i] > 0) break;                          // smallest is positive → no sum of 0 possible
+            if (i > 0 && nums[i] == nums[i - 1]) continue;   // skip duplicate first numbers
+
+            int lo = i + 1, hi = n - 1;
+            while (lo < hi) {
+                int s = nums[i] + nums[lo] + nums[hi];
+                if (s < 0) lo++;                             // need a bigger sum
+                else if (s > 0) hi--;                        // need a smaller sum
+                else {
+                    ans.push_back({nums[i], nums[lo], nums[hi]});
+                    lo++; hi--;
+                    while (lo < hi && nums[lo] == nums[lo - 1]) lo++;   // skip duplicate second numbers
+                }
+            }
+        }
+        return ans;
+    }
+};
