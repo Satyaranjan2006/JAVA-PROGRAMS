@@ -30,3 +30,40 @@ class Solution {
       return maxi;
     }
 }
+
+// c++
+class Solution {
+public:
+    int maxProduct(vector<int>& nums) {
+        bool foundVal=false;
+        int sol=INT_MIN,posProduct=1,negProduct=1,maxVal=INT_MIN;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]>0){
+                posProduct*=nums[i];
+                if(negProduct!=1)
+                negProduct*=nums[i];
+            }
+            else if(nums[i]<0){
+                if(negProduct==1){
+                    negProduct=posProduct*nums[i];
+                    posProduct=1;
+                }
+                else{
+                    foundVal=true;
+                    int oldPos=posProduct;
+                    posProduct=negProduct*nums[i];
+                    negProduct=oldPos*nums[i];
+                }
+            }
+            else{
+                posProduct=1;
+                negProduct=1;
+            }
+            maxVal=max(maxVal,nums[i]);
+            sol=max(sol,posProduct);
+        }
+        if(foundVal==false && maxVal<=0)
+        return maxVal;
+        return sol;
+    }
+};
